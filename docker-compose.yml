@@ -1,0 +1,34 @@
+services:
+  nginx:
+    build: ./infra/api-gateway
+    container_name: nginx
+    ports:
+      - "8080:8080"
+
+  userService:
+    build: ./user-service
+    ports:
+      - "3001:3001"
+    container_name: user-service-cont
+    image: user-service-image
+
+  paymentService:
+    build: ./payment-service
+    ports:
+      - "3002:3002"
+    container_name: payment-service-cont
+    image: payment-service-image
+
+  orderService:
+    build: ./order-service
+    ports:
+      - "3003:3003"
+    container_name: order-service-cont
+    image: order-service-image
+
+  logisticsService:
+    build: ./logistics-service
+    ports:
+      - "3004:3004"
+    container_name: "logistics-service-cont"
+    image: logistics-service-image
